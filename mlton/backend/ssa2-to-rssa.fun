@@ -157,6 +157,23 @@ structure CFunction =
             symbolScope = Private,
             target = Direct "GC_sequenceCopy"}
 
+      fun gcSequenceFill t =
+         T {args = Vector.new2 (Type.gcState (), t),
+            convention = Cdecl,
+            inline = false,
+            kind = Kind.Runtime {bytesNeeded = NONE,
+                                 ensuresBytesFree = NONE,
+                                 mayGC = false,
+                                 maySwitchThreadsFrom = false,
+                                 maySwitchThreadsTo = false,
+                                 modifiesFrontier = false,
+                                 readsStackTop = false,
+                                 writesStackTop = false},
+            prototype = (Vector.new2 (CType.gcState, CType.Objptr), NONE),
+            return = Type.unit,
+            symbolScope = Private,
+            target = Direct "GC_sequenceFill"}
+
       val returnToC = fn () =>
          T {args = Vector.new0 (),
             convention = Cdecl,
@@ -1181,6 +1198,7 @@ fun convert (program as S.Program.T {functions, globals, main, ...},
                                     end
                                | Prim.Array_copyArray => simpleCCallWithGCState (CFunction.gcSequenceCopy (Operand.ty (a 0), Operand.ty (a 2)))
                                | Prim.Array_copyVector => simpleCCallWithGCState (CFunction.gcSequenceCopy (Operand.ty (a 0), Operand.ty (a 2)))
+                               | Prim.Array_fill => simpleCCallWithGCState (CFunction.gcSequenceFill (Operand.ty (a 0)))
                                | Prim.Array_length => arrayOrVectorLength ()
                                | Prim.Array_toArray =>
                                     let

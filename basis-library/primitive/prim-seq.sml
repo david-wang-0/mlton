@@ -19,6 +19,8 @@ structure Array =
       val allocUnsafe = _prim "Array_alloc": SeqIndex.int -> 'a array;
       val copyArrayUnsafe = _prim "Array_copyArray": 'a array * SeqIndex.int * 'a array * SeqIndex.int * SeqIndex.int -> unit;
       val copyVectorUnsafe = _prim "Array_copyVector": 'a array * SeqIndex.int * 'a vector * SeqIndex.int * SeqIndex.int -> unit;
+      (* Set every element to the value of element 0. *)
+      val fillUnsafe = _prim "Array_fill": 'a array -> unit;
       val length = _prim "Array_length": 'a array -> SeqIndex.int;
       (* There is no maximum length on arrays, so maxLen' = SeqIndex.maxInt'. *)
       (* val maxLen': SeqIndex.int = SeqIndex.maxInt' *)

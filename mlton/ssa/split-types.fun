@@ -190,6 +190,7 @@ fun transform (program as Program.T {datatypes, globals, functions, main}) =
                   end
                | Prim.Array_copyArray => copyPrim args
                | Prim.Array_copyVector => copyPrim args
+               | Prim.Array_fill => TypeInfo.fromType Type.unit
                | Prim.Array_sub => derefPrim args
                | Prim.Array_toArray => Vector.sub (args, 0)
                | Prim.Array_toVector => Vector.sub (args, 0)

@@ -38,6 +38,7 @@ datatype 'a t =
  | Array_array (* to ssa2 *)
  | Array_copyArray (* to rssa (as runtime C fn) *)
  | Array_copyVector (* to rssa (as runtime C fn) *)
+ | Array_fill (* to rssa (as runtime C fn) *)
  | Array_length (* to rssa *)
  | Array_sub (* to ssa2 *)
  | Array_toArray (* to rssa *)
@@ -225,6 +226,7 @@ fun toString (n: 'a t): string =
        | Array_array => "Array_array"
        | Array_copyArray => "Array_copyArray"
        | Array_copyVector => "Array_copyVector"
+       | Array_fill => "Array_fill"
        | Array_length => "Array_length"
        | Array_sub => "Array_sub"
        | Array_toArray => "Array_toArray"
@@ -379,6 +381,7 @@ val equals: 'a t * 'a t -> bool =
     | (Array_array, Array_array) => true
     | (Array_copyArray, Array_copyArray) => true
     | (Array_copyVector, Array_copyVector) => true
+    | (Array_fill, Array_fill) => true
     | (Array_length, Array_length) => true
     | (Array_sub, Array_sub) => true
     | (Array_toArray, Array_toArray) => true
@@ -557,6 +560,7 @@ val map: 'a t * ('a -> 'b) -> 'b t =
     | Array_array => Array_array
     | Array_copyArray => Array_copyArray
     | Array_copyVector => Array_copyVector
+    | Array_fill => Array_fill
     | Array_length => Array_length
     | Array_sub => Array_sub
     | Array_toArray => Array_toArray
@@ -759,6 +763,7 @@ val kind: 'a t -> Kind.t =
        | Array_array => Moveable
        | Array_copyArray => SideEffect
        | Array_copyVector => SideEffect
+       | Array_fill => SideEffect
        | Array_length => Functional
        | Array_sub => DependsOnState
        | Array_toArray => DependsOnState
@@ -970,6 +975,7 @@ in
        Array_array,
        Array_copyArray,
        Array_copyVector,
+       Array_fill,
        Array_length,
        Array_sub,
        Array_toArray,
@@ -1255,6 +1261,7 @@ fun 'a checkApp (prim: 'a t,
        | Array_array => oneTarg (fn targ => (nArgs (Vector.map (args, fn _ => targ)), array targ))
        | Array_copyArray => oneTarg (fn t => (fiveArgs (array t, seqIndex, array t, seqIndex, seqIndex), unit))
        | Array_copyVector => oneTarg (fn t => (fiveArgs (array t, seqIndex, vector t, seqIndex, seqIndex), unit))
+       | Array_fill => oneTarg (fn t => (oneArg (array t), unit))
        | Array_length => oneTarg (fn t => (oneArg (array t), seqIndex))
        | Array_sub => oneTarg (fn t => (twoArgs (array t, seqIndex), t))
        | Array_toArray => oneTarg (fn t => (oneArg (array t), array t))
@@ -1451,6 +1458,7 @@ fun ('a, 'b) extractTargs (prim: 'b t,
        | Array_array => one (deArray result)
        | Array_copyArray => one (deArray (arg 0))
        | Array_copyVector => one (deArray (arg 0))
+       | Array_fill => one (deArray (arg 0))
        | Array_length => one (deArray (arg 0))
        | Array_sub => one (deArray (arg 0))
        | Array_toArray => one (deArray (arg 0))

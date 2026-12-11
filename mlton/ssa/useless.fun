@@ -712,6 +712,7 @@ fun transform (program: Program.t): Program.t =
                    | Prim.Array_array => seq arrayElt
                    | Prim.Array_copyArray => copy arrayEltSlot
                    | Prim.Array_copyVector => copy vectorEltSlot
+                   | Prim.Array_fill => ()
                    | Prim.Array_length => length arrayLength
                    | Prim.Array_sub => sub arrayElt
                    | Prim.Array_toArray => toSeq arrayLengthAndEltSlots
@@ -1279,6 +1280,7 @@ fun transform (program: Program.t): Program.t =
                                    case prim of
                                       Prim.Array_copyArray => array ()
                                     | Prim.Array_copyVector => array ()
+                                    | Prim.Array_fill => array ()
                                     | Prim.Array_uninit => array ()
                                     | Prim.Array_update => array ()
                                     | Prim.Ref_assign => reff ()

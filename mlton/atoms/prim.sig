@@ -28,6 +28,7 @@ signature PRIM =
        | Array_array (* to ssa2 *)
        | Array_copyArray (* to rssa (as runtime C fn) *)
        | Array_copyVector (* to rssa (as runtime C fn) *)
+       | Array_fill (* to rssa (as runtime C fn) *)
        | Array_length (* to rssa *)
        | Array_sub (* to ssa2 *)
        | Array_toArray (* to rssa *)

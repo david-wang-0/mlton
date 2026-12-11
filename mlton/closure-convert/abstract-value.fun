@@ -438,6 +438,7 @@ fun primApply {prim: Type.t Prim.t, args: t vector, resultTy: Type.t}: t =
                  | _ => typeError ()
                 ; result ())
             end
+       | Prim.Array_fill => result ()
        | Prim.Array_copyVector =>
             let val (da, _, sa, _, _) = fiveArgs ()
             in (case (dest da, dest sa) of

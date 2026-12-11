@@ -700,6 +700,7 @@ fun transform2 (program as Program.T {datatypes, functions, globals, main}) =
                   in
                      result ()
                   end
+             | Prim.Array_fill => result ()
              | Prim.Array_toArray =>
                   let
                      val res = result ()

@@ -142,32 +142,24 @@ functor PrimSequence (S: sig
       fun tabulate (n, f) =
          #1 (unfoldi (n, (), fn (i, ()) => (f i, ())))
             
-      (* Store a short prefix, then repeatedly double the filled part
-       * with Array_copyArray (memmove in the runtime).
+      (* Store x at index 0 and let the runtime copy it to the other
+       * elements (Array_fill).  Below newLoopLen elements a loop is
+       * cheaper than the C call.
        *)
-      val newPrefixLen = 32
+      val newLoopLen = 8
       fun new (n, x) =
          let
             val a = arrayAlloc n
-            val prefixLen = if n < newPrefixLen then n else newPrefixLen
             fun loop i =
-               if i >= prefixLen
+               if i >= n
                   then ()
                else (Array.updateUnsafe (a, i, x)
                      ; loop (i +! 1))
-            fun double filled =
-               if filled >= n
-                  then ()
-               else
-                  let
-                     val rest = n -! filled
-                     val len = if filled < rest then filled else rest
-                  in
-                     Array.copyArrayUnsafe (a, filled, a, 0, len)
-                     ; double (filled +! len)
-                  end
-            val () = loop 0
-            val () = double prefixLen
+            val () =
+               if n < newLoopLen
+                  then loop 0
+               else (Array.updateUnsafe (a, 0, x)
+                     ; Array.fillUnsafe a)
          in
             S.fromArray a
          end

@@ -1353,6 +1353,7 @@ fun transform (program: Program.t): Program.t =
                      end
                 | Prim.Array_copyArray => arrayCopy arraySequence
                 | Prim.Array_copyVector => arrayCopy vectorSequence
+                | Prim.Array_fill => unit ()
                 | Prim.Array_length => arrayLength (arg 0)
                 | Prim.Array_sub => sequenceSub arraySequence
                 | Prim.Array_toArray => arrayToArray (arg 0)

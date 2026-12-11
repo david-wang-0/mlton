@@ -401,6 +401,14 @@ structure Type =
                                         arrIsMutable
                                         andalso equals (arrElt, resElt))
                     | _ => false)
+             | Prim.Array_fill =>
+                  oneArg
+                  (fn arr =>
+                   case deSequenceOpt arr of
+                      SOME arrp =>
+                         Prod.allAreMutable arrp
+                         andalso isUnit result
+                    | _ => false)
              | Prim.Array_uninit =>
                   twoArgs
                   (fn (arr, i) =>
